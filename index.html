@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kitchen Home Base</title>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Orbitron:wght@500;700&family=Nunito+Sans:ital,wght@0,400;0,600;0,800;1,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F4EAD8;
+    --cream-dim:#E8DCC4;
+    --panel:#FBF4E6;
+    --ink:#2B2520;
+    --ink-soft:#5B5147;
+    --chrome:#C7CDD1;
+    --chrome-dk:#8E969B;
+    --orange:#D9622B;
+    --orange-dk:#A8441A;
+    --teal:#1E6E67;
+    --teal-dk:#124A45;
+    --gold:#D9A441;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: #F4EAD8;
+    background: -webkit-radial-gradient(15% 10%, circle, #fff7e8 0%, transparent 45%), #F4EAD8;
+    color: #2B2520;
+    font-family: "Nunito Sans", Verdana, sans-serif;
+    min-height: 100%;
+  }
+  h1, h2, .display { font-family: "Bungee", Georgia, serif; }
+  .num { font-family: "Orbitron", "Courier New", monospace; }
+  a { color: #124A45; }
+  .wrap { max-width: 1400px; margin: 0 auto; padding: 18px 20px 48px; }
+
+  header.hero {
+    display: -webkit-box; display: -webkit-flex; display: flex;
+    -webkit-flex-wrap: wrap; flex-wrap: wrap;
+    gap: 18px; -webkit-box-align: stretch; align-items: stretch;
+    background: #1E6E67;
+    border-radius: 22px;
+    padding: 22px 28px;
+    color: #F4EAD8;
+    box-shadow: 0 10px 0 rgba(0,0,0,0.08);
+  }
+  .clock-block { }
+  .clock-face { font-size: 72px; line-height: 1.1; }
+  .clock-face .ampm { font-size: 22px; margin-left: 8px; color: #D9A441; }
+  .date-line { font-size: 18px; color: #E8DCC4; font-weight: 600; margin-top: 2px; }
+  .hero-right { margin-left: auto; display: -webkit-box; display: -webkit-flex; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .dial {
+    width: 108px; height: 108px; border-radius: 50%;
+    background: #C7CDD1;
+    display: -webkit-box; display: -webkit-flex; display: flex;
+    align-items: center; justify-content: center; flex-direction: column;
+    box-shadow: 0 6px 0 rgba(0,0,0,0.25);
+    color: #2B2520; text-align: center;
+  }
+  .dial b { font-family: "Orbitron"; font-size: 26px; display: block; }
+  .dial small { font-size: 11px; color: #5B5147; font-weight: 700; }
+
+  .board { margin-top: 22px; }
+  .board, .board .row { display: -webkit-box; display: -webkit-flex; display: flex; flex-wrap: wrap; gap: 20px; }
+  .panel {
+    background: #FBF4E6; border-radius: 22px; padding: 18px 20px 20px;
+    border: 3px solid #2B2520;
+    box-shadow: 0 6px 0 #8E969B;
+    flex: 1 1 320px;
+    min-width: 280px;
+  }
+  .panel h2 { margin: 0 0 10px; font-size: 20px; color: #A8441A; }
+  .muted { color: #5B5147; font-size: 14px; }
+  .pill-btn {
+    font-family: "Nunito Sans"; font-weight: 800; font-size: 14px; border: 3px solid #2B2520;
+    background: #D9622B; color: #fff; border-radius: 999px; padding: 9px 18px;
+    box-shadow: 0 4px 0 #A8441A;
+  }
+  .pill-btn.ghost { background: #FBF4E6; color: #124A45; box-shadow: 0 4px 0 #8E969B; }
+  input[type=text], input[type=number], textarea {
+    font-family: "Nunito Sans"; font-size: 15px; border: 3px solid #2B2520; border-radius: 12px;
+    padding: 9px 12px; background: #fff; color: #2B2520; width: 100%;
+  }
+  textarea { min-height: 64px; }
+  .row-form { display: -webkit-box; display: -webkit-flex; display: flex; gap: 8px; flex-wrap: wrap; }
+  .row-form input[type=text] { -webkit-box-flex: 1; -webkit-flex: 1; flex: 1; min-width: 120px; }
+
+  ul.plain { list-style: none; margin: 0; padding: 0; max-height: 280px; overflow-y: auto; }
+  ul.plain li {
+    display: -webkit-box; display: -webkit-flex; display: flex; align-items: center; gap: 10px;
+    background: #fff; border: 2px solid #2B2520; border-radius: 12px; padding: 8px 12px; margin-bottom: 8px;
+  }
+  ul.plain li.done span.txt { text-decoration: line-through; color: #5B5147; }
+  ul.plain li span.txt { -webkit-box-flex: 1; -webkit-flex: 1; flex: 1; word-break: break-word; }
+  .icon-btn { background: none; border: none; font-size: 18px; color: #5B5147; }
+  .check {
+    width: 22px; height: 22px; border-radius: 6px; border: 2px solid #2B2520; background: #fff;
+    display: -webkit-box; display: -webkit-flex; display: flex; align-items: center; justify-content: center;
+  }
+  li.done .check { background: #1E6E67; color: #fff; }
+
+  .recipe-card { background: #fff; border: 2px solid #2B2520; border-radius: 12px; padding: 10px 14px; margin-bottom: 8px; }
+  .recipe-card summary { font-weight: 800; }
+  .recipe-card p { white-space: pre-wrap; margin: 8px 0 0; color: #5B5147; font-size: 14px; }
+
+  .timer-grid { display: -webkit-box; display: -webkit-flex; display: flex; flex-wrap: wrap; gap: 14px; }
+  .timer {
+    width: 120px; height: 120px; text-align: center; background: #fff; border: 3px solid #2B2520; border-radius: 50%;
+    display: -webkit-box; display: -webkit-flex; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    position: relative;
+  }
+  .timer.done { background: #D9A441; }
+  .timer .t-name { font-size: 11px; font-weight: 800; color: #5B5147; padding: 0 8px; }
+  .timer .t-time { font-size: 20px; }
+  .timer button { position: absolute; bottom: 8px; background: none; border: none; font-size: 12px; color: #A8441A; font-weight: 800; }
+
+  .weather-box { display: -webkit-box; display: -webkit-flex; display: flex; align-items: center; gap: 14px; }
+  .weather-box .temp { font-size: 42px; }
+  footer { margin-top: 30px; text-align: center; font-size: 12px; color: #5B5147; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="clock-block">
+      <div class="clock-face num"><span id="clock-time">--:--</span><span class="ampm" id="clock-ampm"></span></div>
+      <div class="date-line" id="clock-date">Loading date&hellip;</div>
+    </div>
+    <div class="hero-right">
+      <div class="dial"><small>TODAY</small><b id="dial-day-num">--</b></div>
+      <div class="dial" id="weather-dial"><small>NOW</small><b id="weather-temp">--&deg;</b></div>
+    </div>
+  </header>
+
+  <section class="board">
+    <div class="panel" id="list">
+      <h2>Family List</h2>
+      <p class="muted">Saved on this screen only &mdash; it doesn't sync to your phones yet.</p>
+      <ul class="plain" id="list-items"></ul>
+      <form class="row-form" id="list-form">
+        <input type="text" id="list-input" placeholder="Add milk, eggs, &hellip;" autocomplete="off">
+        <button class="pill-btn" type="submit">Add</button>
+      </form>
+      <p class="muted">For your real AnyList, <a href="https://www.anylist.com/" target="_blank" rel="noopener">open AnyList</a>.</p>
+    </div>
+
+    <div class="panel" id="timers">
+      <h2>Kitchen Timers</h2>
+      <form class="row-form" id="timer-form">
+        <input type="text" id="timer-name" placeholder="Name" autocomplete="off" style="max-width:110px;">
+        <input type="number" id="timer-minutes" placeholder="Minutes" min="1" max="180" style="max-width:100px;">
+        <button class="pill-btn" type="submit">Start</button>
+      </form>
+      <div class="timer-grid" id="timer-grid"></div>
+    </div>
+  </section>
+
+  <section class="board">
+    <div class="panel" style="-webkit-box-flex:2; -webkit-flex:2 1 500px; flex:2 1 500px;">
+      <h2>Recipe Box</h2>
+      <p class="muted">Saved on this screen only.</p>
+      <div id="recipe-list"></div>
+      <details>
+        <summary class="muted">+ Add a recipe</summary>
+        <form id="recipe-form" style="margin-top:8px;">
+          <input type="text" id="recipe-title" placeholder="Recipe name" autocomplete="off" style="margin-bottom:8px;">
+          <textarea id="recipe-steps" placeholder="Ingredients, steps, anything" style="margin-bottom:8px;"></textarea>
+          <button class="pill-btn" type="submit">Save recipe</button>
+        </form>
+      </details>
+    </div>
+
+    <div class="panel">
+      <h2>Photos &amp; Calendar</h2>
+      <p class="muted">Live photos and your real calendar aren't wired up on this version yet &mdash; they need a sign-in this screen's browser can't do.</p>
+      <a class="pill-btn ghost" style="text-decoration:none; display:inline-block; margin:4px 6px 4px 0;" href="https://drive.google.com/drive/folders/153CGM_0toF2yWWDms6Va67ahTQywf_0g" target="_blank" rel="noopener">Family Photos folder</a>
+      <a class="pill-btn ghost" style="text-decoration:none; display:inline-block; margin:4px 0;" href="https://calendar.google.com/" target="_blank" rel="noopener">Google Calendar</a>
+    </div>
+  </section>
+
+  <footer>Kitchen Home Base &middot; a work in progress &middot; saved locally on this screen</footer>
+</div>
+
+<script>
+function pad(n){ n = String(n); return n.length < 2 ? '0' + n : n; }
+
+function tickClock(){
+  var now = new Date();
+  var h = now.getHours();
+  var ampm = h >= 12 ? 'PM' : 'AM';
+  h = h % 12; if (h === 0) h = 12;
+  document.getElementById('clock-time').innerHTML = h + ':' + pad(now.getMinutes());
+  document.getElementById('clock-ampm').innerHTML = ampm;
+  var days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  document.getElementById('clock-date').innerHTML = days[now.getDay()] + ', ' + months[now.getMonth()] + ' ' + now.getDate();
+  document.getElementById('dial-day-num').innerHTML = now.getDate();
+}
+tickClock();
+setInterval(tickClock, 5000);
+
+/* ---- Weather: Open-Meteo, no key needed; falls back silently if it can't locate ---- */
+function getJSON(url, cb){
+  try{
+    var x = new XMLHttpRequest();
+    x.open('GET', url, true);
+    x.onreadystatechange = function(){
+      if (x.readyState === 4){
+        if (x.status >= 200 && x.status < 300){
+          try{ cb(JSON.parse(x.responseText)); }catch(e){ cb(null); }
+        } else { cb(null); }
+      }
+    };
+    x.send();
+  }catch(e){ cb(null); }
+}
+function loadWeather(lat, lon){
+  var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon + '&current=temperature_2m,weather_code&temperature_unit=fahrenheit';
+  getJSON(url, function(data){
+    if (data && data.current && typeof data.current.temperature_2m !== 'undefined'){
+      document.getElementById('weather-temp').innerHTML = Math.round(data.current.temperature_2m) + '&deg;';
+    }
+  });
+}
+function startWeather(){
+  var saved = null;
+  try{ saved = JSON.parse(localStorage.getItem('hb_loc') || 'null'); }catch(e){}
+  if (saved && saved.lat){ loadWeather(saved.lat, saved.lon); return; }
+  if (navigator.geolocation){
+    navigator.geolocation.getCurrentPosition(function(pos){
+      var loc = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+      try{ localStorage.setItem('hb_loc', JSON.stringify(loc)); }catch(e){}
+      loadWeather(loc.lat, loc.lon);
+    }, function(){
+      getJSON('https://ipapi.co/json/', function(d){
+        if (d && d.latitude){ loadWeather(d.latitude, d.longitude); }
+      });
+    }, { timeout: 8000 });
+  } else {
+    getJSON('https://ipapi.co/json/', function(d){
+      if (d && d.latitude){ loadWeather(d.latitude, d.longitude); }
+    });
+  }
+}
+startWeather();
+setInterval(startWeather, 30 * 60 * 1000);
+
+/* ---- Timers ---- */
+var timers = [];
+function beep(){
+  try{
+    var ctx = new (window.AudioContext || window.webkitAudioContext)();
+    var times = [0, 0.3, 0.6];
+    for (var i = 0; i < times.length; i++){
+      (function(t){
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.frequency.value = 880; o.connect(g); g.connect(ctx.destination);
+        g.gain.setValueAtTime(0.0001, ctx.currentTime + t);
+        g.gain.exponentialRampToValueAtTime(0.3, ctx.currentTime + t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + t + 0.25);
+        o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + 0.26);
+      })(times[i]);
+    }
+  }catch(e){}
+}
+function renderTimer(t){
+  var left = Math.max(0, Math.round((t.end - new Date().getTime()) / 1000));
+  var mm = pad(Math.floor(left / 60)), ss = pad(left % 60);
+  t.el.getElementsByClassName('t-time')[0].innerHTML = mm + ':' + ss;
+  if (left <= 0){
+    t.el.className = 'timer done num';
+    if (!t.rang){ t.rang = true; beep(); }
+  }
+}
+function addTimer(name, minutes){
+  var id = 't' + new Date().getTime();
+  var el = document.createElement('div');
+  el.className = 'timer num';
+  el.innerHTML = '<div class="t-name"></div><div class="t-time">--:--</div><button type="button">stop</button>';
+  el.getElementsByClassName('t-name')[0].innerHTML = name || (minutes + ' min');
+  document.getElementById('timer-grid').appendChild(el);
+  var t = { id: id, end: new Date().getTime() + minutes * 60000, el: el, rang: false };
+  el.getElementsByTagName('button')[0].onclick = function(){
+    for (var i = 0; i < timers.length; i++){ if (timers[i].id === id){ timers.splice(i, 1); break; } }
+    el.parentNode.removeChild(el);
+  };
+  timers.push(t);
+  renderTimer(t);
+}
+setInterval(function(){ for (var i = 0; i < timers.length; i++) renderTimer(timers[i]); }, 1000);
+document.getElementById('timer-form').onsubmit = function(e){
+  if (e.preventDefault) e.preventDefault(); else e.returnValue = false;
+  var name = document.getElementById('timer-name').value;
+  var mins = parseFloat(document.getElementById('timer-minutes').value);
+  if (!mins || mins <= 0) return false;
+  addTimer(name, mins);
+  document.getElementById('timer-name').value = '';
+  document.getElementById('timer-minutes').value = '';
+  return false;
+};
+
+/* ---- Family list & recipes: saved in this browser only (localStorage) ---- */
+function load(key){ try{ return JSON.parse(localStorage.getItem(key) || '[]'); }catch(e){ return []; } }
+function save(key, val){ try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){} }
+
+function renderList(){
+  var items = load('hb_list');
+  var ul = document.getElementById('list-items');
+  ul.innerHTML = '';
+  for (var i = 0; i < items.length; i++){
+    (function(item, idx){
+      var li = document.createElement('li');
+      if (item.done) li.className = 'done';
+      var check = document.createElement('div');
+      check.className = 'check'; check.innerHTML = item.done ? '&#10003;' : '';
+      check.onclick = function(){ item.done = !item.done; save('hb_list', items); renderList(); };
+      var span = document.createElement('span'); span.className = 'txt'; span.innerHTML = item.text.replace(/</g,'&lt;');
+      var del = document.createElement('button'); del.className = 'icon-btn'; del.innerHTML = '&#10005;';
+      del.onclick = function(){ items.splice(idx, 1); save('hb_list', items); renderList(); };
+      li.appendChild(check); li.appendChild(span); li.appendChild(del);
+      ul.appendChild(li);
+    })(items[i], i);
+  }
+}
+document.getElementById('list-form').onsubmit = function(e){
+  if (e.preventDefault) e.preventDefault(); else e.returnValue = false;
+  var input = document.getElementById('list-input');
+  var text = input.value.replace(/^\s+|\s+$/g, '');
+  if (!text) return false;
+  var items = load('hb_list');
+  items.push({ text: text, done: false });
+  save('hb_list', items);
+  input.value = '';
+  renderList();
+  return false;
+};
+renderList();
+
+function renderRecipes(){
+  var items = load('hb_recipes');
+  var box = document.getElementById('recipe-list');
+  box.innerHTML = '';
+  for (var i = 0; i < items.length; i++){
+    (function(item, idx){
+      var d = document.createElement('details'); d.className = 'recipe-card';
+      var s = document.createElement('summary'); s.innerHTML = item.title.replace(/</g,'&lt;') + ' ';
+      var del = document.createElement('button'); del.className = 'icon-btn'; del.type = 'button'; del.innerHTML = '&#10005;';
+      del.onclick = function(ev){ if (ev.preventDefault) ev.preventDefault(); items.splice(idx, 1); save('hb_recipes', items); renderRecipes(); };
+      s.appendChild(del);
+      var p = document.createElement('p'); p.innerHTML = item.steps.replace(/</g,'&lt;');
+      d.appendChild(s); d.appendChild(p);
+      box.appendChild(d);
+    })(items[i], i);
+  }
+}
+document.getElementById('recipe-form').onsubmit = function(e){
+  if (e.preventDefault) e.preventDefault(); else e.returnValue = false;
+  var title = document.getElementById('recipe-title').value.replace(/^\s+|\s+$/g, '');
+  var steps = document.getElementById('recipe-steps').value.replace(/^\s+|\s+$/g, '');
+  if (!title) return false;
+  var items = load('hb_recipes');
+  items.push({ title: title, steps: steps });
+  save('hb_recipes', items);
+  document.getElementById('recipe-title').value = '';
+  document.getElementById('recipe-steps').value = '';
+  renderRecipes();
+  return false;
+};
+renderRecipes();
+</script>
+</body>
+</html>
