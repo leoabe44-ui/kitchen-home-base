@@ -7,79 +7,83 @@
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Orbitron:wght@500;700&family=Nunito+Sans:ital,wght@0,400;0,600;0,800;1,600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --cream:#F4EAD8;
-    --cream-dim:#E8DCC4;
-    --panel:#FBF4E6;
-    --ink:#2B2520;
-    --ink-soft:#5B5147;
-    --chrome:#C7CDD1;
-    --chrome-dk:#8E969B;
-    --orange:#D9622B;
-    --orange-dk:#A8441A;
-    --teal:#1E6E67;
-    --teal-dk:#124A45;
-    --gold:#D9A441;
+    --cream:#F0DCA8;
+    --cream-dim:#E7CB8C;
+    --panel:#FFF3D6;
+    --ink:#241A10;
+    --ink-soft:#4A3722;
+    --chrome:#D7B86B;
+    --chrome-dk:#8A6A2E;
+    --orange:#E8491A;
+    --orange-dk:#A62D0C;
+    --teal:#0B6E62;
+    --teal-dk:#07433B;
+    --gold:#F0A818;
   }
   * { box-sizing: border-box; }
   html, body { height: 100%; margin: 0; }
   body {
-    background: #F4EAD8;
-    background: -webkit-radial-gradient(15% 10%, circle, #fff7e8 0%, transparent 45%), #F4EAD8;
-    color: #2B2520;
+    background: #F0DCA8;
+    background: -webkit-radial-gradient(15% 10%, circle, #FFE9A8 0%, transparent 50%), -webkit-linear-gradient(135deg, #F3C96A 0%, #F0DCA8 55%, #E8C27A 100%);
+    color: #241A10;
     font-family: "Nunito Sans", Verdana, sans-serif;
     min-height: 100%;
   }
   h1, h2, .display { font-family: "Bungee", Georgia, serif; }
   .num { font-family: "Orbitron", "Courier New", monospace; }
-  a { color: #124A45; }
+  a { color: #07433B; }
   .wrap { max-width: 1400px; margin: 0 auto; padding: 18px 20px 48px; }
 
   header.hero {
     display: -webkit-box; display: -webkit-flex; display: flex;
     -webkit-flex-wrap: wrap; flex-wrap: wrap;
     gap: 18px; -webkit-box-align: stretch; align-items: stretch;
-    background: #1E6E67;
+    background: #0B6E62;
+    background: -webkit-linear-gradient(135deg, #0E8A7B 0%, #07433B 100%);
     border-radius: 22px;
     padding: 22px 28px;
-    color: #F4EAD8;
-    box-shadow: 0 10px 0 rgba(0,0,0,0.08);
+    color: #FFF3D6;
+    border: 3px solid #241A10;
+    box-shadow: 0 10px 0 rgba(0,0,0,0.25);
   }
   .clock-block { }
-  .clock-face { font-size: 72px; line-height: 1.1; }
-  .clock-face .ampm { font-size: 22px; margin-left: 8px; color: #D9A441; }
-  .date-line { font-size: 18px; color: #E8DCC4; font-weight: 600; margin-top: 2px; }
+  .clock-face { font-size: 72px; line-height: 1.1; color: #FFE9A8; }
+  .clock-face .ampm { font-size: 22px; margin-left: 8px; color: #F0A818; }
+  .date-line { font-size: 18px; color: #F3C96A; font-weight: 700; margin-top: 2px; }
   .hero-right { margin-left: auto; display: -webkit-box; display: -webkit-flex; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
   .dial {
     width: 108px; height: 108px; border-radius: 50%;
-    background: #C7CDD1;
+    background: #F0A818;
+    background: -webkit-radial-gradient(35% 30%, circle, #FFD96A 0%, #F0A818 55%, #A6690A 100%);
     display: -webkit-box; display: -webkit-flex; display: flex;
     align-items: center; justify-content: center; flex-direction: column;
-    box-shadow: 0 6px 0 rgba(0,0,0,0.25);
-    color: #2B2520; text-align: center;
+    box-shadow: 0 6px 0 rgba(0,0,0,0.35), inset 0 2px 3px rgba(255,255,255,0.5);
+    color: #241A10; text-align: center;
+    border: 3px solid #241A10;
   }
   .dial b { font-family: "Orbitron"; font-size: 26px; display: block; }
-  .dial small { font-size: 11px; color: #5B5147; font-weight: 700; }
+  .dial small { font-size: 11px; color: #4A3722; font-weight: 800; }
 
   .board { margin-top: 22px; }
   .board, .board .row { display: -webkit-box; display: -webkit-flex; display: flex; flex-wrap: wrap; gap: 20px; }
   .panel {
-    background: #FBF4E6; border-radius: 22px; padding: 18px 20px 20px;
-    border: 3px solid #2B2520;
-    box-shadow: 0 6px 0 #8E969B;
+    background: #FFF3D6; border-radius: 22px; padding: 18px 20px 20px;
+    border: 3px solid #241A10;
+    box-shadow: 0 6px 0 #8A6A2E;
     flex: 1 1 320px;
     min-width: 280px;
   }
-  .panel h2 { margin: 0 0 10px; font-size: 20px; color: #A8441A; }
-  .muted { color: #5B5147; font-size: 14px; }
+  .panel h2 { margin: 0 0 10px; font-size: 20px; color: #A62D0C; }
+  .muted { color: #4A3722; font-size: 14px; }
   .pill-btn {
-    font-family: "Nunito Sans"; font-weight: 800; font-size: 14px; border: 3px solid #2B2520;
-    background: #D9622B; color: #fff; border-radius: 999px; padding: 9px 18px;
-    box-shadow: 0 4px 0 #A8441A;
+    font-family: "Nunito Sans"; font-weight: 800; font-size: 14px; border: 3px solid #241A10;
+    background: #E8491A; color: #fff; border-radius: 999px; padding: 9px 18px;
+    box-shadow: 0 4px 0 #A62D0C;
   }
-  .pill-btn.ghost { background: #FBF4E6; color: #124A45; box-shadow: 0 4px 0 #8E969B; }
+  .pill-btn.ghost { background: #FFF3D6; color: #07433B; box-shadow: 0 4px 0 #8A6A2E; }
   input[type=text], input[type=number], textarea {
-    font-family: "Nunito Sans"; font-size: 15px; border: 3px solid #2B2520; border-radius: 12px;
-    padding: 9px 12px; background: #fff; color: #2B2520; width: 100%;
+    font-family: "Nunito Sans"; font-size: 15px; border: 3px solid #241A10; border-radius: 12px;
+    padding: 9px 12px; background: #fff; color: #241A10; width: 100%;
   }
   textarea { min-height: 64px; }
   .row-form { display: -webkit-box; display: -webkit-flex; display: flex; gap: 8px; flex-wrap: wrap; }
@@ -88,35 +92,35 @@
   ul.plain { list-style: none; margin: 0; padding: 0; max-height: 280px; overflow-y: auto; }
   ul.plain li {
     display: -webkit-box; display: -webkit-flex; display: flex; align-items: center; gap: 10px;
-    background: #fff; border: 2px solid #2B2520; border-radius: 12px; padding: 8px 12px; margin-bottom: 8px;
+    background: #fff; border: 2px solid #241A10; border-radius: 12px; padding: 8px 12px; margin-bottom: 8px;
   }
-  ul.plain li.done span.txt { text-decoration: line-through; color: #5B5147; }
+  ul.plain li.done span.txt { text-decoration: line-through; color: #4A3722; }
   ul.plain li span.txt { -webkit-box-flex: 1; -webkit-flex: 1; flex: 1; word-break: break-word; }
-  .icon-btn { background: none; border: none; font-size: 18px; color: #5B5147; }
+  .icon-btn { background: none; border: none; font-size: 18px; color: #4A3722; }
   .check {
-    width: 22px; height: 22px; border-radius: 6px; border: 2px solid #2B2520; background: #fff;
+    width: 22px; height: 22px; border-radius: 6px; border: 2px solid #241A10; background: #fff;
     display: -webkit-box; display: -webkit-flex; display: flex; align-items: center; justify-content: center;
   }
-  li.done .check { background: #1E6E67; color: #fff; }
+  li.done .check { background: #0B6E62; color: #fff; }
 
-  .recipe-card { background: #fff; border: 2px solid #2B2520; border-radius: 12px; padding: 10px 14px; margin-bottom: 8px; }
+  .recipe-card { background: #fff; border: 2px solid #241A10; border-radius: 12px; padding: 10px 14px; margin-bottom: 8px; }
   .recipe-card summary { font-weight: 800; }
-  .recipe-card p { white-space: pre-wrap; margin: 8px 0 0; color: #5B5147; font-size: 14px; }
+  .recipe-card p { white-space: pre-wrap; margin: 8px 0 0; color: #4A3722; font-size: 14px; }
 
   .timer-grid { display: -webkit-box; display: -webkit-flex; display: flex; flex-wrap: wrap; gap: 14px; }
   .timer {
-    width: 120px; height: 120px; text-align: center; background: #fff; border: 3px solid #2B2520; border-radius: 50%;
+    width: 120px; height: 120px; text-align: center; background: #fff; border: 3px solid #241A10; border-radius: 50%;
     display: -webkit-box; display: -webkit-flex; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
     position: relative;
   }
-  .timer.done { background: #D9A441; }
-  .timer .t-name { font-size: 11px; font-weight: 800; color: #5B5147; padding: 0 8px; }
+  .timer.done { background: #F0A818; }
+  .timer .t-name { font-size: 11px; font-weight: 800; color: #4A3722; padding: 0 8px; }
   .timer .t-time { font-size: 20px; }
-  .timer button { position: absolute; bottom: 8px; background: none; border: none; font-size: 12px; color: #A8441A; font-weight: 800; }
+  .timer button { position: absolute; bottom: 8px; background: none; border: none; font-size: 12px; color: #A62D0C; font-weight: 800; }
 
   .weather-box { display: -webkit-box; display: -webkit-flex; display: flex; align-items: center; gap: 14px; }
   .weather-box .temp { font-size: 42px; }
-  footer { margin-top: 30px; text-align: center; font-size: 12px; color: #5B5147; }
+  footer { margin-top: 30px; text-align: center; font-size: 12px; color: #4A3722; }
 </style>
 </head>
 <body>
